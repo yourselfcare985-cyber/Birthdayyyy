@@ -64,7 +64,105 @@ footer{text-align:center;padding:8px 0 22px;color:#7f95af;font:9px Arial,sans-se
 @keyframes fall{to{transform:translateY(110vh) rotate(420deg);opacity:0}}
 @keyframes flicker{to{transform:rotate(5deg) scale(.92);opacity:.85}}
 @media(max-width:560px){.jokes{grid-template-columns:1fr}.video-grid{grid-template-columns:1fr}.video-slot video{max-height:330px}.panel{padding:22px 17px}nav{font-size:8px}}
-</style>
+body.pink-mode {
+  background:
+    radial-gradient(ellipse at top, #ffd9e8, #f5a9c6 55%, #e98bb5);
+  transition: background 1s ease;
+  color: #71334e;
+}
+
+body.pink-mode .panel {
+  background: rgba(255, 240, 246, .8);
+}
+
+.diary-container {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+  padding: 20px 10px;
+  color: #71334e;
+}
+
+.diary-heading h2 {
+  font-size: 35px;
+  margin: 12px 0;
+}
+
+.diary-book {
+  background: #f9dce8;
+  padding: 14px;
+  border-radius: 14px 24px 24px 14px;
+  box-shadow: 8px 12px 30px #a84d7650;
+  border-left: 9px solid #c76b91;
+}
+
+.diary-page {
+  background: #fff9f4;
+  padding: 22px;
+  border-radius: 8px;
+  min-height: 390px;
+  box-shadow: inset 4px 0 8px #e8cbd5;
+  animation: pageReveal .5s ease;
+}
+
+@keyframes pageReveal {
+  from { opacity: 0; transform: rotateY(-12deg); }
+  to { opacity: 1; transform: rotateY(0); }
+}
+
+.page-number {
+  text-align: right;
+  font-size: 12px;
+  color: #b66b8a;
+  margin-bottom: 15px;
+}
+
+.video-frame {
+  background: #f5d6e3;
+  padding: 10px;
+  border: 1px solid #e6b4c9;
+  border-radius: 8px;
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #211923;
+}
+
+.diary-page h3 {
+  color: #a64e75;
+  margin-top: 22px;
+}
+
+.diary-page p {
+  color: #98677b;
+}
+
+.diary-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.diary-navigation button,
+.diary-back {
+  background: #c96f97;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 11px 18px;
+  cursor: pointer;
+}
+
+.diary-navigation button:disabled {
+  opacity: .4;
+  cursor: default;
+ }</style>
 </head>
 <body>
 <canvas id="sky"></canvas>
@@ -169,11 +267,116 @@ footer{text-align:center;padding:8px 0 22px;color:#7f95af;font:9px Arial,sans-se
   <div class="actions"><button class="secondary" onclick="go(6)">Back to videos</button><button class="secondary" onclick="go(0)">Start again ↺</button></div>
  </div>
 </section>
-</main>
+<section class="screen" id="s6">
+  <div class="diary-container">
+    <div class="diary-heading">
+      <p>♡ A little collection of memories ♡</p>
+      <h2>Our Little Diary</h2>
+      <p>Tumhare hi snap se churai hain 😭💙</p>
+    </div>
+
+    <div class="diary-book">
+      <div class="diary-page" id="diaryPage">
+        <div class="page-number" id="pageNumber">01 / 03</div>
+
+        <div class="video-frame">
+          <video id="diaryVideo"
+                 muted
+                 playsinline
+                 autoplay
+                 preload="auto">
+            <source src="video1.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h3 id="pageTitle">Memory no. 1 💗</h3>
+        <p id="pageCaption">A little memory worth keeping.</p>
+
+        <div class="diary-navigation">
+          <button onclick="previousPage()">← Previous</button>
+          <button onclick="nextPage()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="diary-back" onclick="go(5)">Back</button>
+  </div>
+</section></main>
 <footer>MADE JUST FOR BUTKI · WITH LOTS OF GOOD WISHES 💙</footer>
 </div>
 <script>
-const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let stars=[];
+const diaryVideos = [
+  {
+    src: "video1.mp4",
+    title: "Memory no. 1 💗",
+    caption: "A little memory worth keeping."
+  },
+  {
+    src: "video2.mp4",
+    title: "Memory no. 2 🌷",
+    caption: "Another page, another little moment."
+  },
+  {
+    src: "video3.mp4",
+    title: "Memory no. 3 🥹",
+    caption: "Some memories deserve their own page."
+  }
+];
+
+let currentPage = 0;
+
+function showDiary() {
+  document.body.classList.add("pink-mode");
+  currentPage = 0;
+  openDiaryPage();
+}
+
+function openDiaryPage() {
+  const video = document.getElementById("diaryVideo");
+  const page = diaryVideos[currentPage];
+
+  video.pause();
+  video.src = page.src;
+  video.load();
+
+  video.muted = true;
+  video.playsInline = true;
+
+  video.play().catch(() => {
+    console.log("Autoplay unavailable. Browser may require another tap.");
+  });
+
+  document.getElementById("pageNumber").textContent =
+    `0${currentPage + 1} / 03`;
+
+  document.getElementById("pageTitle").textContent = page.title;
+  document.getElementById("pageCaption").textContent = page.caption;
+
+  document.querySelector(".diary-navigation button").disabled =
+    currentPage === 0;
+
+  document.querySelectorAll(".diary-navigation button")[1].disabled =
+    currentPage === 2;
+
+  const oldPage = document.getElementById("diaryPage");
+  oldPage.style.animation = "none";
+  void oldPage.offsetWidth;
+  oldPage.style.animation = "pageReveal .5s ease";
+}
+
+function nextPage() {
+  if (currentPage < 2) {
+    currentPage++;
+    openDiaryPage();
+  }
+}
+
+function previousPage() {
+  if (currentPage > 0) {
+    currentPage--;
+    openDiaryPage();
+  }
+   }const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let stars=[];
 function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:105},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random()*.65+.15,p:Math.random()*6}));}
 function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);const t=Date.now()/900;for(const s of stars){ctx.fillStyle=`rgba(190,220,255,${s.a*(.72+.28*Math.sin(t+s.p))})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(draw);}
 addEventListener('resize',resize);resize();draw();
@@ -184,6 +387,11 @@ function revealSecret(){document.getElementById('secretText').classList.add('sho
 function showVideos(){const area=document.getElementById('videoArea');area.classList.add('show');document.getElementById('videoRevealBtn').textContent='Your stolen snaps are here 😭💙';}
 let audio=null,osc=[],playing=false;
 function toggleMusic(){const btn=document.getElementById('musicBtn'),status=document.getElementById('musicStatus');if(!playing){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){status.textContent='Audio is not supported in this browser.';return;}audio=new AC();const master=audio.createGain();master.gain.value=.025;master.connect(audio.destination);[220,277.18,329.63,440].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[.25,.16,.12,.08][i];o.connect(g);g.connect(master);o.start();osc.push(o);});playing=true;btn.textContent='Ⅱ Pause ambient sound';status.textContent='Soft original tones are playing.';}else{osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];if(audio){audio.close();audio=null;}playing=false;btn.textContent='♫ Play soft ambient sound';status.textContent='Sound paused.';}}
-</script>
+function showVideos() {
+  showDiary();
+
+  document.getElementById("videoRevealBtn").textContent =
+    "Our little diary is open 💗";
+ }</script>
 </body>
 </html>

@@ -6,196 +6,184 @@
 <meta name="theme-color" content="#071426">
 <title>For Butki 💙</title>
 <style>
-:root{
-  --bg:#071426;--bg2:#0b1e35;--card:rgba(16,39,65,.76);
-  --line:rgba(157,201,255,.19);--blue:#8fc5ff;--ice:#dceeff;
-  --muted:#b6c9df;--white:#f5f9ff;--gold:#f5d9a5;
-}
+:root{--bg:#071426;--bg2:#0b1e35;--card:rgba(16,39,65,.78);--line:rgba(157,201,255,.2);--blue:#8fc5ff;--ice:#dceeff;--muted:#b6c9df;--white:#f5f9ff;--gold:#f5d9a5}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;color:var(--white);font-family:Georgia,"Times New Roman",serif;
-  background:radial-gradient(ellipse at 50% -10%,#173c65 0%,#0b1e35 42%,var(--bg) 83%);
-  min-height:100vh;overflow-x:hidden
-}
-#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.wrap{width:min(900px,92%);margin:auto}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;
-  color:var(--muted);font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
-nav .heart{color:#8fc5ff;font-size:17px}
-.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:48px 0 65px}
-.kicker,.tag{font:10px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--blue)}
-h1{font-size:clamp(57px,13vw,112px);font-weight:400;line-height:.92;letter-spacing:-4px;margin:22px 0}
-h1 em{font-weight:400;color:var(--blue)}
-.subtitle{max-width:590px;margin:auto;color:var(--muted);font-size:clamp(16px,3vw,20px);line-height:1.8}
-button{
- border:1px solid rgba(143,197,255,.55);background:rgba(90,157,226,.13);color:var(--white);
- border-radius:999px;padding:13px 21px;cursor:pointer;font:11px Arial,sans-serif;letter-spacing:1.2px;
- transition:.22s
-}
+body{margin:0;min-height:100vh;color:var(--white);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% -10%,#173c65 0%,#0b1e35 42%,var(--bg) 83%);overflow-x:hidden}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;width:min(820px,92%);margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.heart{color:var(--blue);font-size:17px}
+main{flex:1;display:grid;place-items:center;padding:10px 0 28px}
+.screen{display:none;width:100%;animation:rise .55s ease both}
+.screen.active{display:block}
+.panel{max-width:740px;margin:auto;padding:clamp(22px,5vw,42px);border:1px solid var(--line);border-radius:25px;background:var(--card);backdrop-filter:blur(12px);box-shadow:0 22px 80px rgba(0,0,0,.22);text-align:center}
+.kicker,.tag{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--blue);text-align:center}
+h1{font-size:clamp(48px,11vw,88px);font-weight:400;line-height:.98;letter-spacing:-3px;margin:20px 0}
+h1 em{color:var(--blue);font-weight:400}
+h2{text-align:center;font-size:clamp(31px,7vw,47px);font-weight:400;margin:12px 0 23px}
+.subtitle{max-width:570px;margin:0 auto;color:var(--muted);font-size:clamp(16px,3vw,19px);line-height:1.8}
+button{border:1px solid rgba(143,197,255,.55);background:rgba(90,157,226,.13);color:var(--white);border-radius:999px;padding:13px 20px;cursor:pointer;font:11px Arial,sans-serif;letter-spacing:1px;transition:.2s}
 button:hover{transform:translateY(-2px);background:rgba(90,157,226,.25)}
-.hero button{margin-top:28px}
-.hint{display:block;margin-top:48px;color:#829ab5;font:10px Arial,sans-serif;letter-spacing:3px}
-section{padding:48px 0 72px}
-.tag{text-align:center}
-h2{text-align:center;font-size:clamp(33px,7vw,50px);font-weight:400;margin:13px 0 27px}
-.card{max-width:740px;margin:auto;padding:clamp(23px,6vw,46px);border:1px solid var(--line);
- border-radius:22px;background:var(--card);backdrop-filter:blur(12px);box-shadow:0 22px 80px rgba(0,0,0,.22)}
-.letter{font-size:17px;line-height:1.95;color:#e6effa}
-.letter p{margin:0 0 17px}
-.letter .sign{color:var(--blue);font-style:italic;margin-top:24px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+button.secondary{background:transparent;border-color:var(--line);color:var(--muted)}
+.letter{text-align:left;color:#e6effa;font-size:16px;line-height:1.85}
+.letter p{margin:0 0 14px}
 .blue{color:var(--blue)}
-.playful{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:740px;margin:25px auto}
-.joke{padding:22px;border:1px solid var(--line);border-radius:17px;background:rgba(120,174,230,.075)}
-.joke strong{display:block;color:var(--blue);font-size:21px;font-weight:400;margin-bottom:9px}
-.joke p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
-.rules{max-width:740px;margin:auto}
-.rules .card{padding:26px}
-.rule{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(157,201,255,.12);color:#dce8f7;line-height:1.65}
+.sign{color:var(--blue);font-style:italic;margin-top:20px}
+.jokes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:left}
+.joke{padding:17px;border:1px solid var(--line);border-radius:17px;background:rgba(120,174,230,.075)}
+.joke strong{display:block;color:var(--blue);font-size:19px;font-weight:400;margin-bottom:7px}
+.joke p,.rule{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.rules{text-align:left}
+.rule{padding:12px 0;border-bottom:1px solid rgba(157,201,255,.12);font-size:15px}
 .rule:last-child{border:0}
-.rule b{color:var(--blue);font-weight:400;font-size:20px}
-.secret{text-align:center}
-.secret p{color:var(--muted);line-height:1.8}
-#secretText{display:none;text-align:left;margin:23px auto 0;max-width:610px;color:#e5f1ff;font-size:18px;line-height:1.9}
-#secretText.show{display:block;animation:rise .7s ease both}
-#secretText p{color:inherit}
-.final{text-align:center;color:var(--muted);font-size:18px;line-height:1.9}
-.final strong{color:var(--blue);font-weight:400}
-footer{text-align:center;padding:25px 0 48px;color:#7f95af;font:10px Arial,sans-serif;letter-spacing:2px}
-#musicStatus{font:10px Arial,sans-serif;color:var(--muted);margin-top:10px}
+.secretText{display:none;text-align:left;margin:20px auto 0;max-width:590px;color:#e5f1ff;font-size:17px;line-height:1.85}
+.secretText.show{display:block;animation:rise .6s ease both}
+.cake-wrap{padding:15px 0 5px}
+.cake{position:relative;width:190px;height:145px;margin:20px auto 12px;cursor:pointer}
+.plate{position:absolute;bottom:7px;left:0;width:190px;height:15px;border-radius:50%;background:linear-gradient(#dceeff,#6f9fca);box-shadow:0 8px 18px #0006}
+.layer{position:absolute;left:20px;width:150px;height:48px;border-radius:12px 12px 15px 15px;background:linear-gradient(90deg,#7db6e8,#d7ebff 48%,#75a9db);bottom:19px;box-shadow:inset 0 -7px 0 #6598c7}
+.layer.top{left:31px;width:128px;height:38px;bottom:62px;border-radius:12px 12px 9px 9px;background:linear-gradient(90deg,#9acbfa,#eff8ff 50%,#8cbdeb)}
+.icing{position:absolute;bottom:82px;left:31px;width:128px;height:14px;border-radius:50%;background:#f5f9ff}
+.drip{position:absolute;bottom:68px;left:52px;width:12px;height:23px;background:#f5f9ff;border-radius:0 0 9px 9px;box-shadow:34px 5px 0 -1px #f5f9ff,69px -1px 0 #f5f9ff}
+.candle{position:absolute;bottom:94px;left:89px;width:12px;height:38px;border-radius:4px;background:repeating-linear-gradient(135deg,#eaf5ff 0 5px,#8fc5ff 5px 10px)}
+.flame{position:absolute;left:87px;bottom:132px;width:16px;height:22px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 65%,#fff5bd 0 20%,#ffc45d 48%,#ff8c42 75%);filter:drop-shadow(0 0 9px #ffc45d);transform-origin:50% 100%;animation:flicker .7s infinite alternate}
+.cake.blown .flame{display:none}
+.cake-note{color:var(--muted);font-size:14px;line-height:1.6}
+.video-area{display:none;margin-top:20px}
+.video-area.show{display:block;animation:rise .6s ease both}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.video-slot{border:1px solid var(--line);border-radius:16px;padding:9px;background:rgba(120,174,230,.07);min-width:0}
+.video-slot video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#06101e}
+.video-slot span{display:block;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:1px;margin-top:8px}
+.final{color:var(--muted);font-size:18px;line-height:1.8}
+#musicStatus{font:10px Arial,sans-serif;color:var(--muted);margin-top:9px}
 .spark{position:fixed;top:-25px;z-index:5;pointer-events:none;animation:fall 3s linear forwards;font-size:17px}
+footer{text-align:center;padding:8px 0 22px;color:#7f95af;font:9px Arial,sans-serif;letter-spacing:2px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fall{to{transform:translateY(110vh) rotate(420deg);opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){.playful{grid-template-columns:1fr}.hero{min-height:82vh}h1{letter-spacing:-2px}nav{font-size:9px}}
+@keyframes flicker{to{transform:rotate(5deg) scale(.92);opacity:.85}}
+@media(max-width:560px){.jokes{grid-template-columns:1fr}.video-grid{grid-template-columns:1fr}.video-slot video{max-height:330px}.panel{padding:22px 17px}nav{font-size:8px}}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
-<div class="wrap">
+<div class="shell">
 <nav><span>A tiny birthday corner</span><span class="heart">💙 made for you 💙</span></nav>
-
-<header class="hero">
- <div>
+<main>
+<section class="screen active" id="s0">
+ <div class="panel">
   <div class="kicker">To the one and only</div>
   <h1>Happy Birthday,<br><em>Butki.</em></h1>
   <p class="subtitle">Haan haan, aaj tumhara hi din hai. Toh thoda attitude kam, birthday wali smile zyada — and please, aaj kisi ko takla karne ki dhamki mat dena. 💙</p>
-  <button onclick="startSurprise()">Okay hukum chalaane wali, open it ✦</button>
-  <span class="hint">THERE'S MORE BELOW · SCROLL DOWN ↓</span>
- </div>
-</header>
-
-<section id="letter">
- <div class="tag">Not a forwarded message, promise</div>
- <h2>Ek baat kehni thi...</h2>
- <article class="card letter">
-  <p>Hey Tanisha,</p>
-  <p>Sabse pehle, <span class="blue">Happiest Birthday, Butkiii! 💙</span></p>
-  <p>Honestly, mujhe samajh nahi aa raha tha ki birthday par kya likhun, isliye jo dil mein aaya woh likh raha hoon. I hope tera aane wala year pichhle se bhi zyada achha ho. Tujhe bahut saari khushiyan milein, tere plans work out hon, aur jin cheezon ke liye tu mehnat karti hai woh sab dheere-dheere poori hon.</p>
-  <p>Kabhi apni insecurities ko itni importance mat dena ki tu apni achhi cheezein hi dekhna bhool jaaye. Har waqt perfect feel karna zaroori nahi hota, aur na hi tujhe kisi aur jaisa banne ki zaroorat hai. Tu jaisi hai, waise hi apni jagah best hai.</p>
-  <p>Aur haan, hamesha khush raha kar. Matlab problems toh aati rahengi, but I genuinely hope ki tu unke beech bhi chhoti-chhoti cheezon mein khush rehna na bhule. Teri smile gayab nahi honi chahiye bas. 💙</p>
-  <p>Thank you for all the random conversations, hasi-mazaak, aur woh chhoti-chhoti baatein jo shayad normal lagti hain but yaad reh jaati hain. Aur please apni ye <span class="blue">hukum chalaane wali</span> habit thodi control karna... although mujhe pata hai tu nahi karne wali. 😭</p>
-  <p>And just so you know, agar kabhi kisi din baat karne ka mann ho, kuch share karna ho, ya bas kisi ko sunana ho ki aaj kya hua — <span class="blue">I'm here. Anytime you need me.</span> You don't have to pretend everything is okay around me. I'll listen, without judging.</p>
-  <p>Bas itna hi. Apna dhyaan rakhna, apne dreams ke liye kaam karte rehna, aur khud ko unnecessary stress mat diya kar.</p>
-  <p class="sign">Once again, happy birthday, Butki. Stay happy, stay silly. 💙</p>
-  <p class="sign">— From your favourite person to annoy you (hopefully) 😌</p>
- </article>
-</section>
-
-<section>
- <div class="tag">A few official birthday announcements</div>
- <h2>Butki ke birthday rules</h2>
- <div class="playful">
-  <div class="joke"><strong>01 · No takla threats</strong><p>Aaj ke din kisi ko “takla kar dungi” bolna strictly prohibited hai. Kal se phir dekh lenge. 😭</p></div>
-  <div class="joke"><strong>02 · Hukum limited rakho</strong><p>Birthday girl ho, queen nahi... okay fine, aaj ke liye queen. Enjoy your special treatment. 👑</p></div>
-  <div class="joke"><strong>03 · Khush rehna compulsory</strong><p>Overthinking aur khud ko judge karna aaj chhutti par. Thoda sa apne liye bhi celebrate karna.</p></div>
-  <div class="joke"><strong>04 · Cake ka proper share</strong><p>Itni saari birthday wishes ke baad cake share karna toh banta hai. Ye rule non-negotiable hai. 🎂</p></div>
+  <div class="actions"><button onclick="go(1);celebrate()">Okay hukum chalaane wali, open it ✦</button></div>
  </div>
 </section>
-
-<section>
- <div class="tag">A small reminder for all the days after today</div>
- <h2>When you need to hear it</h2>
- <div class="rules card">
-  <div class="rule"><b>♡</b><span>You don't have to be confident every single day to be worthy of good things.</span></div>
-  <div class="rule"><b>♡</b><span>Please don't let one bad day convince you that everything is going wrong.</span></div>
-  <div class="rule"><b>♡</b><span>You deserve friendships where you can be yourself, talk freely, and feel heard.</span></div>
-  <div class="rule"><b>♡</b><span>And whenever you need someone, you can text me. No special reason or perfect words needed. 💙</span></div>
+<section class="screen" id="s1">
+ <div class="panel">
+  <div class="tag">A tiny birthday tradition</div><h2>First, make a wish 🎂</h2>
+  <div class="cake-wrap">
+   <div class="cake" id="cake" onclick="blowCake()" role="button" aria-label="Blow out the candle">
+    <div class="flame"></div><div class="candle"></div><div class="icing"></div><div class="drip"></div><div class="layer top"></div><div class="layer"></div><div class="plate"></div>
+   </div>
+   <p class="cake-note" id="cakeNote">Tap the cake to blow out the candle, Butki. 💙</p>
+  </div>
+  <div class="actions"><button class="secondary" onclick="go(0)">Back</button><button onclick="go(2)">Next surprise ✦</button></div>
  </div>
 </section>
-
-<section class="secret">
- <div class="tag">Okay, last one. For real.</div>
- <h2>Ek secret message hai 👀</h2>
- <div class="card">
-  <p>Isko kholne ke liye button dabao, Butki. Aur haan, is baar order nahi de raha. 😭</p>
-  <button id="secretBtn" onclick="revealSecret()">Open your secret message 💙</button>
-  <div id="secretText">
+<section class="screen" id="s2">
+ <div class="panel">
+  <div class="tag">Not a forwarded message, promise</div><h2>Ek baat kehni thi...</h2>
+  <article class="letter">
+   <p>Hey Tanisha,</p>
+   <p>Sabse pehle, <span class="blue">Happiest Birthday, Butkiii! 💙</span></p>
+   <p>Honestly, mujhe samajh nahi aa raha tha ki birthday par kya likhun, isliye jo dil mein aaya woh likh raha hoon. I hope tera aane wala year pichhle se bhi zyada achha ho. Tujhe bahut saari khushiyan milein, tere plans work out hon, aur jin cheezon ke liye tu mehnat karti hai woh sab dheere-dheere poori hon.</p>
+   <p>Kabhi apni insecurities ko itni importance mat dena ki tu apni achhi cheezein hi dekhna bhool jaaye. Har waqt perfect feel karna zaroori nahi hota, aur na hi tujhe kisi aur jaisa banne ki zaroorat hai. Tu jaisi hai, waise hi apni jagah best hai.</p>
+   <p>Aur haan, hamesha khush raha kar. Matlab problems toh aati rahengi, but I genuinely hope ki tu unke beech bhi chhoti-chhoti cheezon mein khush rehna na bhule. Teri smile gayab nahi honi chahiye bas. 💙</p>
+   <p>Thank you for all the random conversations, hasi-mazaak, aur woh chhoti-chhoti baatein jo shayad normal lagti hain but yaad reh jaati hain. Aur please apni ye <span class="blue">hukum chalaane wali</span> habit thodi control karna... although mujhe pata hai tu nahi karne wali. 😭</p>
+   <p>And just so you know, agar kabhi kisi din baat karne ka mann ho, kuch share karna ho, ya bas kisi ko sunana ho ki aaj kya hua — <span class="blue">I'm here. Anytime you need me.</span> You don't have to pretend everything is okay around me. I'll listen, without judging.</p>
+   <p>Bas itna hi. Apna dhyaan rakhna, apne dreams ke liye kaam karte rehna, aur khud ko unnecessary stress mat diya kar.</p>
+   <p class="sign">Once again, happy birthday, Butki. Stay happy, stay silly. 💙</p>
+   <p class="sign">— From your favourite person to annoy you (hopefully) 😌</p>
+  </article>
+  <div class="actions"><button class="secondary" onclick="go(1)">Back</button><button onclick="go(3)">Aage bhi hai ✦</button></div>
+ </div>
+</section>
+<section class="screen" id="s3">
+ <div class="panel">
+  <div class="tag">A few official birthday announcements</div><h2>Butki ke birthday rules</h2>
+  <div class="jokes">
+   <div class="joke"><strong>01 · No takla threats</strong><p>Aaj ke din kisi ko “takla kar dungi” bolna strictly prohibited hai. Kal se phir dekh lenge. 😭</p></div>
+   <div class="joke"><strong>02 · Hukum limited rakho</strong><p>Birthday girl ho, queen nahi... okay fine, aaj ke liye queen. Enjoy your special treatment. 👑</p></div>
+   <div class="joke"><strong>03 · Khush rehna compulsory</strong><p>Overthinking aur khud ko judge karna aaj chhutti par. Thoda sa apne liye bhi celebrate karna.</p></div>
+   <div class="joke"><strong>04 · Cake ka proper share</strong><p>Itni saari birthday wishes ke baad cake share karna toh banta hai. Ye rule non-negotiable hai. 🎂</p></div>
+  </div>
+  <div class="actions"><button class="secondary" onclick="go(2)">Back</button><button onclick="go(4)">One more thing 💙</button></div>
+ </div>
+</section>
+<section class="screen" id="s4">
+ <div class="panel">
+  <div class="tag">A small reminder for all the days after today</div><h2>When you need to hear it</h2>
+  <div class="rules">
+   <div class="rule">♡ You don't have to be confident every single day to be worthy of good things.</div>
+   <div class="rule">♡ Please don't let one bad day convince you that everything is going wrong.</div>
+   <div class="rule">♡ You deserve friendships where you can be yourself, talk freely, and feel heard.</div>
+   <div class="rule">♡ And whenever you need someone, you can text me. No special reason or perfect words needed. 💙</div>
+  </div>
+  <div class="actions"><button class="secondary" onclick="go(3)">Back</button><button onclick="go(5)">Ek secret hai 👀</button></div>
+ </div>
+</section>
+<section class="screen" id="s5">
+ <div class="panel">
+  <div class="tag">Okay, last one. For real.</div><h2>Ek secret message hai 👀</h2>
+  <p class="subtitle">Isko kholne ke liye button dabao, Butki. Aur haan, is baar order nahi de raha. 😭</p>
+  <div class="actions"><button id="secretBtn" onclick="revealSecret()">Open your secret message 💙</button></div>
+  <div class="secretText" id="secretText">
    <p>Sun, Butki. Kabhi bhi aisa lage ki tu akeli handle kar rahi hai ya bas kisi se baat karni hai, toh yaad rakhna — <strong class="blue">I'm here for you, anytime.</strong> Chahe mood achha ho ya bilkul off, chahe koi badi baat ho ya bas random bakwaas karni ho. You can talk to me.</p>
    <p>Happy birthday once again, hukum chalaane wali. Ab smile kar de. Aur takla karne wali dhamki birthday ke baad dena. 💙💙</p>
   </div>
+  <div class="actions"><button class="secondary" onclick="go(4)">Back</button><button onclick="go(6)">Last surprise? 🎁</button></div>
  </div>
 </section>
-
-<section style="padding-top:5px">
- <div class="tag">A little birthday atmosphere</div>
- <h2>One last sparkle ✦</h2>
- <div class="card" style="text-align:center">
-  <p class="final">I hope life is extra kind to you this year.<br><strong>Keep smiling, Butki. You've got this. 💙</strong></p>
-  <button onclick="celebrate()">Tap for birthday magic ✨</button>
-  <div style="height:18px"></div>
-  <button id="musicBtn" onclick="toggleMusic()">♫ Play soft ambient sound</button>
+<section class="screen" id="s6">
+ <div class="panel">
+  <div class="tag">Tumhare liye ek chhota sa surprise</div><h2>Snap memories 😭💙</h2>
+  <p class="subtitle">Tumhare hi snap se churai hain 😭💙</p>
+  <div class="actions"><button id="videoRevealBtn" onclick="showVideos()">Show me the videos 👀</button></div>
+  <div class="video-area" id="videoArea">
+   <div class="video-grid">
+    <div class="video-slot"><video controls muted playsinline preload="metadata"><source src="video1.mp4" type="video/mp4">Your browser does not support video.</video><span>VIDEO 01</span></div>
+    <div class="video-slot"><video controls muted playsinline preload="metadata"><source src="video2.mp4" type="video/mp4">Your browser does not support video.</video><span>VIDEO 02</span></div>
+    <div class="video-slot"><video controls muted playsinline preload="metadata"><source src="video3.mp4" type="video/mp4">Your browser does not support video.</video><span>VIDEO 03</span></div>
+   </div>
+  </div>
+  <div class="actions"><button class="secondary" onclick="go(5)">Back</button><button onclick="go(7);celebrate()">One last sparkle ✨</button></div>
+ </div>
+</section>
+<section class="screen" id="s7">
+ <div class="panel">
+  <div class="tag">A little birthday atmosphere</div><h2>One last sparkle ✦</h2>
+  <p class="final">I hope life is extra kind to you this year.<br><strong class="blue">Keep smiling, Butki. You've got this. 💙</strong></p>
+  <div class="actions"><button onclick="celebrate()">Tap for birthday magic ✨</button><button id="musicBtn" onclick="toggleMusic()">♫ Play soft ambient sound</button></div>
   <div id="musicStatus">Optional original ambient tones · tap to play or pause.</div>
+  <div class="actions"><button class="secondary" onclick="go(6)">Back to videos</button><button class="secondary" onclick="go(0)">Start again ↺</button></div>
  </div>
 </section>
+</main>
 <footer>MADE JUST FOR BUTKI · WITH LOTS OF GOOD WISHES 💙</footer>
 </div>
-
 <script>
 const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let stars=[];
-function resize(){
- canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;
- canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- stars=Array.from({length:105},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random()*.65+.15,phase:Math.random()*6}));
-}
-function draw(){
- ctx.clearRect(0,0,innerWidth,innerHeight);const t=Date.now()/900;
- for(const s of stars){let alpha=s.a*(.72+.28*Math.sin(t+s.phase));ctx.fillStyle=`rgba(190,220,255,${alpha})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}
- requestAnimationFrame(draw);
-}
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:105},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random()*.65+.15,p:Math.random()*6}));}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);const t=Date.now()/900;for(const s of stars){ctx.fillStyle=`rgba(190,220,255,${s.a*(.72+.28*Math.sin(t+s.p))})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(draw);}
 addEventListener('resize',resize);resize();draw();
-
-function celebrate(){
- const symbols=['💙','✦','✧','♡','✨'];
- for(let i=0;i<48;i++){
-  const e=document.createElement('span');e.className='spark';e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.9+'s';
-  e.style.color=['#8fc5ff','#dceeff','#f5d9a5'][i%3];document.body.appendChild(e);
-  setTimeout(()=>e.remove(),3900);
- }
-}
-function startSurprise(){celebrate();document.getElementById('letter').scrollIntoView({behavior:'smooth'});}
-function revealSecret(){
- const box=document.getElementById('secretText');box.classList.add('show');
- document.getElementById('secretBtn').textContent='This one is yours, Butki 💙';
- celebrate();
-}
+function go(n){document.querySelectorAll('.screen').forEach((s,i)=>s.classList.toggle('active',i===n));window.scrollTo({top:0,behavior:'smooth'});}
+function celebrate(){const symbols=['💙','✦','✧','♡','✨'];for(let i=0;i<48;i++){const e=document.createElement('span');e.className='spark';e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.9+'s';e.style.color=['#8fc5ff','#dceeff','#f5d9a5'][i%3];document.body.appendChild(e);setTimeout(()=>e.remove(),3900);}}
+function blowCake(){const cake=document.getElementById('cake');cake.classList.add('blown');document.getElementById('cakeNote').textContent='Wish maang li? Good. Ab woh poori bhi honi chahiye. 💙';celebrate();}
+function revealSecret(){document.getElementById('secretText').classList.add('show');document.getElementById('secretBtn').textContent='This one is yours, Butki 💙';celebrate();}
+function showVideos(){const area=document.getElementById('videoArea');area.classList.add('show');document.getElementById('videoRevealBtn').textContent='Your stolen snaps are here 😭💙';}
 let audio=null,osc=[],playing=false;
-function toggleMusic(){
- const btn=document.getElementById('musicBtn'),status=document.getElementById('musicStatus');
- if(!playing){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC){status.textContent='Audio is not supported in this browser.';return;}
-  audio=new AC();const master=audio.createGain();master.gain.value=.025;master.connect(audio.destination);
-  [220,277.18,329.63,440].forEach((f,i)=>{
-   const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[.25,.16,.12,.08][i];o.connect(g);g.connect(master);o.start();osc.push(o);
-  });
-  playing=true;btn.textContent='Ⅱ Pause ambient sound';status.textContent='Soft original tones are playing.';
- }else{
-  osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];if(audio){audio.close();audio=null;}
-  playing=false;btn.textContent='♫ Play soft ambient sound';status.textContent='Sound paused.';
- }
-}
+function toggleMusic(){const btn=document.getElementById('musicBtn'),status=document.getElementById('musicStatus');if(!playing){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){status.textContent='Audio is not supported in this browser.';return;}audio=new AC();const master=audio.createGain();master.gain.value=.025;master.connect(audio.destination);[220,277.18,329.63,440].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[.25,.16,.12,.08][i];o.connect(g);g.connect(master);o.start();osc.push(o);});playing=true;btn.textContent='Ⅱ Pause ambient sound';status.textContent='Soft original tones are playing.';}else{osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];if(audio){audio.close();audio=null;}playing=false;btn.textContent='♫ Play soft ambient sound';status.textContent='Sound paused.';}}
 </script>
 </body>
-  </html>
+</html>

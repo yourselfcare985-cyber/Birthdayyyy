@@ -71,33 +71,20 @@ body.pink-mode footer{color:#b07890}
 
 .diary-container{max-width:760px;margin:auto;text-align:center;padding:10px 0;color:#71334e}
 .diary-heading p{margin:0;color:#a0607c;font-size:15px;line-height:1.6}
-.diary-heading .diary-note{margin-top:4px;color:#8f4a69;font-style:italic}
 .diary-heading h2{font-size:clamp(30px,7vw,42px);margin:10px 0}
-.diary-book{position:relative;margin-top:18px;padding:12px;background:#d77fa3;border-radius:14px 22px 22px 14px;box-shadow:0 18px 40px #a84d7660,0 3px 0 #b8648a;perspective:1400px}
-.diary-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#fff9f4;border-radius:8px;overflow:hidden;min-height:380px;transform-origin:left center;box-shadow:inset 0 0 0 1px #ecd2db}
-.diary-spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;margin-left:-17px;background:linear-gradient(90deg,transparent,rgba(190,110,140,.22) 45%,rgba(190,110,140,.32) 50%,rgba(190,110,140,.22) 55%,transparent);pointer-events:none}
-.diary-spread.turning{animation:pageTurn .65s ease both}
-.page-left,.page-right{padding:22px 20px;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.page-left{background:linear-gradient(90deg,#fff9f4 80%,#f6e6ea)}
-.page-right{background:linear-gradient(270deg,#fff9f4 80%,#f6e6ea);text-align:left;background-image:repeating-linear-gradient(transparent 0 31px,#f1d9e1 31px 32px)}
-.page-number{text-align:right;font:12px Arial,sans-serif;letter-spacing:2px;color:#b66b8a;margin-bottom:14px}
-.video-frame{background:#f5d6e3;padding:9px;border:1px solid #e6b4c9;border-radius:8px;box-shadow:0 4px 12px #c76b9130}
-.video-frame video{display:block;width:100%;max-height:min(52vh,400px);object-fit:contain;border-radius:5px;background:#211923;pointer-events:auto}
-.diary-page-title{color:#a64e75;font-size:clamp(22px,4.5vw,28px);font-weight:400;margin:0 0 10px}
-.diary-page-caption{color:#98677b;font-size:16px;line-height:1.8;margin:0}
-.diary-navigation{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
-.diary-navigation button,.diary-back{background:#c96f97;color:#fff;border:none;border-radius:25px;padding:13px 20px;min-height:44px;cursor:pointer;font:12px Arial,sans-serif;letter-spacing:1px}
-.diary-navigation button:hover,.diary-back:hover{background:#b95b86}
-.diary-navigation button:disabled{opacity:.4;cursor:default;transform:none;background:#c96f97}
-.diary-back{margin-top:22px;background:#a64e75}
-@keyframes pageTurn{0%{opacity:.2;transform:rotateY(-35deg)}100%{opacity:1;transform:rotateY(0)}}
-@media(max-width:640px){
-  .diary-spread{grid-template-columns:1fr;min-height:0}
-  .diary-spread::after{display:none}
-  .page-left{background:#fff9f4}
-  .page-right{background:#fff9f4 repeating-linear-gradient(transparent 0 31px,#f1d9e1 31px 32px);padding-top:6px}
-  .video-frame video{max-height:46vh}
-}
+.diary-book{position:relative;margin-top:18px;padding:12px;background:#d77fa3;border-radius:14px 22px 22px 14px;box-shadow:0 18px 40px #a84d7660,0 3px 0 #b8648a}
+.diary-spread{position:relative;background:#fff9f4;border-radius:8px;overflow:hidden;padding:clamp(14px,3.5vw,28px) clamp(12px,3vw,26px) clamp(16px,3.5vw,26px);box-shadow:inset 0 0 0 1px #ecd2db;background-image:repeating-linear-gradient(transparent 0 31px,#f6e3ea 31px 32px);animation:pageReveal .8s ease both}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2.2vw,18px);align-items:center;padding:6px 2px 4px}
+.collage-item{position:relative;background:#fff;padding:clamp(4px,1.2vw,9px);border:1px solid #e6b4c9;border-radius:6px;box-shadow:0 6px 16px #c76b9140;min-width:0}
+.collage-item:nth-child(1){transform:rotate(-3deg)}
+.collage-item:nth-child(2){transform:rotate(1.5deg) translateY(-6px)}
+.collage-item:nth-child(3){transform:rotate(3deg)}
+.collage-item::before{content:"";position:absolute;top:-8px;left:50%;width:42%;height:14px;margin-left:-21%;background:rgba(240,170,200,.65);transform:rotate(-2deg);border-radius:2px}
+.collage-item video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#211923}
+.diary-caption{margin:clamp(16px,3vw,24px) 0 0;color:#a64e75;font-size:clamp(17px,4vw,22px);line-height:1.6;font-style:italic}
+.diary-back{margin-top:22px;background:#a64e75;color:#fff;border:none;border-radius:25px;padding:13px 22px;min-height:44px;cursor:pointer;font:12px Arial,sans-serif;letter-spacing:1px}
+.diary-back:hover{background:#8f3f63}
+@keyframes pageReveal{from{opacity:0;transform:perspective(1200px) rotateY(-10deg)}to{opacity:1;transform:perspective(1200px) rotateY(0)}}
 </style>
 </head>
 <body>
@@ -193,25 +180,16 @@ body.pink-mode footer{color:#b07890}
     <div class="diary-heading">
       <p>♡ A little collection of memories ♡</p>
       <h2>Our Little Diary</h2>
-      <p class="diary-note">Tumhare hi snap se churai hain 😭💙</p>
     </div>
 
     <div class="diary-book">
       <div class="diary-spread" id="diaryPage">
-        <div class="page-left">
-          <div class="page-number" id="pageNumber">01 / 03</div>
-          <div class="video-frame">
-            <video id="diaryVideo" muted autoplay loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen" aria-label="Diary video"></video>
-          </div>
+        <div class="collage">
+          <div class="collage-item"><video class="diary-video" src="video1.mp4" muted loop playsinline preload="auto" disablepictureinpicture aria-label="Memory video 1"></video></div>
+          <div class="collage-item"><video class="diary-video" src="video2.mp4" muted loop playsinline preload="auto" disablepictureinpicture aria-label="Memory video 2"></video></div>
+          <div class="collage-item"><video class="diary-video" src="video3.mp4" muted loop playsinline preload="auto" disablepictureinpicture aria-label="Memory video 3"></video></div>
         </div>
-        <div class="page-right">
-          <h3 class="diary-page-title" id="pageTitle">Memory no. 1 💗</h3>
-          <p class="diary-page-caption" id="pageCaption">A little memory worth keeping.</p>
-          <div class="diary-navigation">
-            <button id="prevBtn" type="button" onclick="previousPage()">← Previous</button>
-            <button id="nextBtn" type="button" onclick="nextPage()">Next →</button>
-          </div>
-        </div>
+        <p class="diary-caption">Tumhare hi snap se churai hai 😭🤧</p>
       </div>
     </div>
 
@@ -250,7 +228,7 @@ function go(n){
   }else{
     document.body.classList.remove('pink-mode');
     document.querySelector('meta[name="theme-color"]').setAttribute('content','#071426');
-    stopDiaryVideo();
+    stopDiaryVideos();
   }
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -265,68 +243,39 @@ function revealSecret(){
   celebrate();
 }
 
-/* ---------- Video diary ---------- */
-const diaryVideos=[
-  {src:"video1.mp4",title:"Memory no. 1 💗",caption:"A little memory worth keeping."},
-  {src:"video2.mp4",title:"Memory no. 2 🌷",caption:"Another page, another little moment."},
-  {src:"video3.mp4",title:"Memory no. 3 🥹",caption:"Some memories deserve their own page."}
-];
-let currentPage=0;
+/* ---------- Video diary (collage: all three play together) ---------- */
+function diaryVideoList(){return Array.prototype.slice.call(document.querySelectorAll('.diary-video'));}
+
+function playDiaryVideos(){
+  diaryVideoList().forEach(function(v){
+    v.muted=true;
+    v.defaultMuted=true;
+    v.playsInline=true;
+    v.setAttribute('playsinline','');
+    try{v.currentTime=0;}catch(e){}
+    const p=v.play();
+    if(p&&typeof p.catch==='function'){
+      p.catch(function(){console.log('Autoplay unavailable. Tap the video to play.');});
+    }
+  });
+}
+
+function stopDiaryVideos(){
+  diaryVideoList().forEach(function(v){v.pause();});
+}
 
 function showVideos(){showDiary();}
 
 function showDiary(){
-  currentPage=0;
   go('sDiary');
-  openDiaryPage(false);
+  playDiaryVideos();
 }
 
-function stopDiaryVideo(){
-  const v=document.getElementById('diaryVideo');
-  if(v){v.pause();}
-}
-
-function openDiaryPage(animate){
-  const video=document.getElementById('diaryVideo');
-  const page=diaryVideos[currentPage];
-
-  video.pause();
-  video.muted=true;
-  video.defaultMuted=true;
-  video.playsInline=true;
-  video.setAttribute('playsinline','');
-  video.src=page.src;
-  video.load();
-
-  const p=video.play();
-  if(p&&typeof p.catch==='function'){
-    p.catch(()=>{console.log('Autoplay unavailable. Tap the video to play.');});
-  }
-
-  document.getElementById('pageNumber').textContent='0'+(currentPage+1)+' / 0'+diaryVideos.length;
-  document.getElementById('pageTitle').textContent=page.title;
-  document.getElementById('pageCaption').textContent=page.caption;
-  document.getElementById('prevBtn').disabled=(currentPage===0);
-  document.getElementById('nextBtn').disabled=(currentPage===diaryVideos.length-1);
-
-  if(animate!==false){
-    const spread=document.getElementById('diaryPage');
-    spread.classList.remove('turning');
-    void spread.offsetWidth;
-    spread.classList.add('turning');
-  }
-}
-
-function nextPage(){
-  if(currentPage<diaryVideos.length-1){currentPage++;openDiaryPage(true);}
-}
-function previousPage(){
-  if(currentPage>0){currentPage--;openDiaryPage(true);}
-}
-
-/* If autoplay was blocked, a tap on the video starts it (no visible controls) */
-document.getElementById('diaryVideo').addEventListener('click',function(){
-  if(this.paused){const p=this.play();if(p&&p.catch){p.catch(()=>{});}}
+/* If autoplay was blocked, a tap on any video starts it */
+diaryVideoList().forEach(function(v){
+  v.addEventListener('click',function(){
+    if(v.paused){const p=v.play();if(p&&p.catch){p.catch(function(){});}}
+  });
 });
 
 /* ---------- Ambient sound (soft generated tones) ---------- */
